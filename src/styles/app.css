@@ -154,17 +154,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .newsletter .form-note{font-size:12px;margin-top:6px}
 
 .footer{background:#30343b;color:#fff9f1;padding-top:45px}
-.footer-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:26px;padding-bottom:35px}
+.footer-grid{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:24px;padding-bottom:30px}
 .wordmark-footer{color:#fff9f1;font-size:34px}
 .wordmark-footer span,.wordmark-footer .wordmark-dot{color:#f19a83}
 .footer h3{font-size:16px;letter-spacing:-.025em;margin-bottom:12px}
 .footer p,.footer a:not(.wordmark){display:block;font-size:14px;margin:5px 0;color:#eee6db}
 .footer a:hover{text-decoration:underline}
 .footer-brand p{margin-top:11px}
-.footer .footer-note{font-size:12px;color:#c8c6c0;max-width:240px}
 .footer .footer-contact{display:inline-flex;align-items:center;gap:5px;color:#f4ad9b}
-.footer-bottom{border-top:1px solid #50535a;padding:15px 0;color:#c9c7c1;font-size:12px}
-.footer-bottom .container{display:flex;justify-content:space-between;gap:10px}
+.footer-mobile-nav{display:none}
+.footer-bottom{border-top:1px solid #50535a;padding:13px 0;color:#c9c7c1;font-size:12px}
+.footer-bottom .container{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.footer-bottom nav{display:flex;gap:18px}
+.footer-bottom a{color:#eee6db}
 
 .page-space{padding-top:46px;padding-bottom:70px;min-height:55vh}
 .page-intro{margin-bottom:32px}
@@ -299,7 +301,7 @@ select,.results-search input,.checkout-form input,.checkout-form textarea,.modal
   .product-info{padding:12px}
   .product-name{font-size:17px}
   .product-bottom{flex-wrap:wrap}
-  .footer-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-brand{grid-column:span 2}
   .benefit{gap:7px}
   .benefit strong{font-size:13px}
@@ -359,9 +361,19 @@ select,.results-search input,.checkout-form input,.checkout-form textarea,.modal
   .article-copy p{font-size:13px;margin-bottom:6px}
   .newsletter-inner,.detail-grid,.story-grid,.cart-layout,.contact-layout{grid-template-columns:minmax(0,1fr);gap:18px}
   .newsletter-field .button{padding:0 13px;font-size:12px;min-height:40px}
-  .footer-grid{grid-template-columns:repeat(2,1fr);gap:20px}
-  .footer-brand{grid-column:span 2}
-  .footer-bottom .container{flex-wrap:wrap}
+  .home-page .campaigns.container{width:100%;padding-inline:0}
+  .home-page .gift-banner,.home-page .lifestyle-banner{border-radius:0}
+  .home-page .banner-copy{padding-inline:20px}
+  .add-small{min-height:40px;padding-inline:10px}
+  .footer-grid{grid-template-columns:1fr;gap:20px;padding-bottom:24px}
+  .footer-brand{grid-column:auto}
+  .footer-group{display:none}
+  .footer-mobile-nav{display:grid}
+  .footer-mobile-nav a{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #50535a;padding:0;color:#fff9f1;font-family:var(--heading);font-weight:700}
+  .footer-mobile-nav a:last-child{border-bottom:1px solid #50535a}
+  .footer-mobile-nav svg{color:#f19a83;flex-shrink:0}
+  .footer-bottom .container{align-items:flex-start;flex-direction:column;gap:8px}
+  .footer-bottom nav{gap:16px}
   .page-space{padding-top:28px;padding-bottom:40px}
   .page-intro{margin-bottom:22px}
   .catalog-toolbar,.filters{align-items:flex-start;flex-wrap:wrap}
@@ -433,17 +445,11 @@ select,.results-search input,.checkout-form input,.checkout-form textarea,.modal
 }
 /* Reserve space beside narrow-screen content for the floating contact control. */
 @media(max-width:430px){
-  #root:has(.whatsapp-floating){--contact-gutter:calc(52px + env(safe-area-inset-right, 0px))}
   #root:has(.whatsapp-floating) main,
-  #root:has(.whatsapp-floating) .footer{margin-inline-end:var(--contact-gutter)}
-  #root:has(.whatsapp-floating) main{margin-inline:calc(var(--contact-gutter) / 2)}
-  #root:has(.whatsapp-floating) .hero{width:calc(100% + var(--contact-gutter));margin-inline-start:calc(var(--contact-gutter) / -2);overflow:visible;box-shadow:var(--contact-gutter) 0 #fbefdf}
-  #root:has(.whatsapp-floating) .hero-photo{margin-inline-end:0}
-  #root:has(.whatsapp-floating) .footer{box-shadow:var(--contact-gutter) 0 #30343b}
+  #root:has(.whatsapp-floating) .footer{margin-inline:0}
   .whatsapp-floating{right:calc(16px + env(safe-area-inset-right, 0px));bottom:max(12px,env(safe-area-inset-bottom, 0px))}
 }
 @media(max-width:400px){
-  #root:has(.whatsapp-floating){--contact-gutter:calc(44px + env(safe-area-inset-right, 0px))}
   .whatsapp-floating .whatsapp-link{width:44px;height:44px}
 }
 .image-unavailable{display:block;width:100%;height:100%;background:#f3e9df}

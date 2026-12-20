@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Heart, Menu, Search, ShoppingBag, Sparkles, UserRound, X } from 'lucide-react';
-import { categories } from '../data/catalog';
-import { announcement } from '../data/site';
+import { announcement, whatsappContact } from '../data/site';
 import { useStore } from '../context/StoreContext';
 import WhatsAppContact from './WhatsAppContact';
 
@@ -79,15 +78,20 @@ function Header() {
 }
 
 function Footer() {
+  const whatsappUrl = `https://wa.me/${whatsappContact.number}?text=${encodeURIComponent(whatsappContact.greeting)}`;
   return <footer className="footer">
     <div className="container footer-grid">
-      <div className="footer-brand"><Wordmark footer /><p>A little more joy in every moment.</p><p className="footer-note">A thoughtfully curated toy and kids lifestyle storefront.</p></div>
-      <div><h3>Shop</h3><Link to="/shop">All products</Link>{categories.slice(0, 4).map((c) => <Link key={c.slug} to={`/categories/${c.slug}`}>{c.name}</Link>)}</div>
-      <div><h3>Customer care</h3><Link to="/contact">Contact us</Link><Link to="/faq">FAQs</Link><Link to="/shipping-returns">Shipping & returns</Link><Link to="/wishlist">Wishlist</Link></div>
-      <div><h3>Little Joys</h3><Link to="/about">About us</Link><Link to="/journal">Journal</Link><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms & conditions</Link></div>
-      <div><h3>Get in touch</h3><p>Pakistan</p><p className="footer-note">Contact details and social profiles will be added when confirmed.</p><Link className="footer-contact" to="/contact">Contact page <ArrowRight size={15} /></Link></div>
+      <div className="footer-brand"><Wordmark footer /><p>A little more joy in every moment.</p></div>
+      <div className="footer-group"><h3>Shop</h3><Link to="/shop">Shop all</Link><Link to="/categories">Toys</Link><Link to="/categories/baby-essentials">Baby products</Link><Link to="/shop?collection=gifts">Gifts</Link></div>
+      <div className="footer-group"><h3>Customer care</h3><Link to="/contact">Contact us</Link><Link to="/faq">FAQs</Link><Link to="/shipping-returns">Shipping & returns</Link></div>
+      <div className="footer-group"><h3>Get in touch</h3><a className="footer-contact" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowRight size={15} /></a></div>
+      <nav className="footer-mobile-nav" aria-label="Footer navigation">
+        <Link to="/shop">Shop <ArrowRight size={17} /></Link>
+        <Link to="/faq">Customer Care <ArrowRight size={17} /></Link>
+        <Link to="/contact">Get in Touch <ArrowRight size={17} /></Link>
+      </nav>
     </div>
-    <div className="footer-bottom"><div className="container"><span>© {new Date().getFullYear()} Little Joys</span><span>Storefront demonstration · PKR</span></div></div>
+    <div className="footer-bottom"><div className="container"><nav aria-label="Legal"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Conditions</Link></nav><span>© {new Date().getFullYear()} Little Joys</span></div></div>
   </footer>;
 }
 

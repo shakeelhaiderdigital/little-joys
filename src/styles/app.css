@@ -436,8 +436,9 @@ select,.results-search input,.checkout-form input,.checkout-form textarea,.modal
   #root:has(.whatsapp-floating){--contact-gutter:calc(52px + env(safe-area-inset-right, 0px))}
   #root:has(.whatsapp-floating) main,
   #root:has(.whatsapp-floating) .footer{margin-inline-end:var(--contact-gutter)}
-  #root:has(.whatsapp-floating) .hero{overflow:visible;box-shadow:var(--contact-gutter) 0 #fbefdf}
-  #root:has(.whatsapp-floating) .hero-photo{margin-inline-end:calc(-1 * var(--contact-gutter))}
+  #root:has(.whatsapp-floating) main{margin-inline:calc(var(--contact-gutter) / 2)}
+  #root:has(.whatsapp-floating) .hero{width:calc(100% + var(--contact-gutter));margin-inline-start:calc(var(--contact-gutter) / -2);overflow:visible;box-shadow:var(--contact-gutter) 0 #fbefdf}
+  #root:has(.whatsapp-floating) .hero-photo{margin-inline-end:0}
   #root:has(.whatsapp-floating) .footer{box-shadow:var(--contact-gutter) 0 #30343b}
   .whatsapp-floating{right:calc(16px + env(safe-area-inset-right, 0px));bottom:max(12px,env(safe-area-inset-bottom, 0px))}
 }

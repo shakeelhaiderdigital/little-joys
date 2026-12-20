@@ -6,6 +6,7 @@ import { articles } from '../data/journal';
 import { reviews } from '../data/site';
 import { SectionHeading } from '../components/Layout';
 import { ProductGrid } from '../components/ProductCard';
+import ResilientImage from '../components/ResilientImage';
 
 function Hero() {
   return <section className="hero">
@@ -23,7 +24,7 @@ function Categories() {
   return <section className="section category-section"><div className="container">
     <SectionHeading title="Explore Our Categories" description="Browse by the kind of play they love." action="View all categories" to="/categories" />
     <div className="category-grid">{categories.map((category) => <Link className="category-card" key={category.slug} to={`/categories/${category.slug}`}>
-      <div className="category-image"><img src={category.image} alt="" loading="lazy" /></div>
+      <div className="category-image"><ResilientImage src={category.image} loading="lazy" /></div>
       <span>{category.name} <ArrowRight size={15} /></span>
     </Link>)}</div>
   </div></section>;
@@ -59,7 +60,7 @@ function Reviews() {
 }
 
 export function ArticleCard({ article }) {
-  return <article className="article-card"><Link to={`/journal/${article.slug}`} className="article-image" aria-label={`Read ${article.title}`}><img src={article.image} alt="" loading="lazy" /></Link><div className="article-copy"><span className="product-category">Little Joys Journal</span><h3><Link to={`/journal/${article.slug}`}>{article.title}</Link></h3><p>{article.description}</p><Link className="text-link" to={`/journal/${article.slug}`}>Read more <ArrowRight size={16} /></Link></div></article>;
+  return <article className="article-card"><Link to={`/journal/${article.slug}`} className="article-image" aria-label={`Read ${article.title}`}><ResilientImage src={article.image} loading="lazy" /></Link><div className="article-copy"><span className="product-category">Little Joys Journal</span><h3><Link to={`/journal/${article.slug}`}>{article.title}</Link></h3><p>{article.description}</p><Link className="text-link" to={`/journal/${article.slug}`}>Read more <ArrowRight size={16} /></Link></div></article>;
 }
 
 function Newsletter() {
